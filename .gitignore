@@ -1,0 +1,49 @@
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ROS and Catkin generated files
+build/
+devel/
+install/
+
+# Temporary backup files
+*.bak
+*.bak2
+*.before_keyboard_fix
+*.before_steering_fix
+*.before_sampling_fix
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Generated files
+**/__pycache__/
+**/.pytest_cache/
+**/*.pyc
+
+# Temporary backups
+*.bak
+*.bak2
+*.before_*
+
+# ROS generated files
+/build/
+/devel/
+/install/
+/log/
+
+# Exclude duplicate source code from final submission
+/IUP26_FINAL_SUBMISSION/source_code/
+
+# Exclude historical telemetry; retain curated final telemetry
+/ros1_carla_demo/data/logs/
+
+# Exclude historical project reports; retain curated final reports
+/ros1_carla_demo/reports/
+/ros1_carla_demo/bin/
+/ros1_carla_demo/scripts/maneuver_executor_backup.py
+/Screenshots_oct1/
+/Screenshot from *.png

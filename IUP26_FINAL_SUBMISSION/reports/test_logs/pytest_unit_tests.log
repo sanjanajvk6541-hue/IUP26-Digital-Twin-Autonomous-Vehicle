@@ -1,0 +1,19 @@
+=== PYTEST UNIT TEST SUITE (9/9) ===
+============================= test session starts ==============================
+platform linux -- Python 3.8.10, pytest-4.6.9, py-1.8.1, pluggy-0.13.0 -- /home/slam/Downloads/IUP26_SV/ros1_carla_demo/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/slam/Downloads/IUP26_SV/ros1_carla_demo
+plugins: cov-2.8.1, colcon-core-0.19.0
+collecting ... collected 9 items
+
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_data_integrity_detects_nan PASSED [ 11%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_data_integrity_valid_records PASSED [ 22%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_emergency_stop_pass PASSED [ 33%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_empty_dataset_not_run PASSED [ 44%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_forward_acceleration_fail PASSED [ 55%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_forward_acceleration_pass PASSED [ 66%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_quaternion_to_euler_conversion PASSED [ 77%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_reverse_dynamics_pass PASSED [ 88%]
+tests/test_verification_suite.py::TestDigitalTwinVerification::test_service_braking_pass PASSED [100%]
+
+=========================== 9 passed in 0.21 seconds ===========================

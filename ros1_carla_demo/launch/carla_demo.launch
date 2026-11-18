@@ -1,0 +1,26 @@
+<!-- Combined launch file: CARLA ROS Bridge + Ego Vehicle Spawner -->
+<launch>
+  <arg name="host" default="localhost"/>
+  <arg name="port" default="2000"/>
+  <arg name="timeout" default="10"/>
+  <!-- Keep empty to use CARLA's currently loaded town without reload delay -->
+  <arg name="town" default=""/>
+  <arg name="role_name" default="ego_vehicle"/>
+  <arg name="spawn_point" default=""/>
+  <arg name="objects_definition_file" default="$(dirname)/../config/ego_vehicle.json"/>
+
+  <!-- 1. Start CARLA ROS Bridge -->
+  <include file="$(dirname)/carla_bridge.launch">
+    <arg name="host" value="$(arg host)"/>
+    <arg name="port" value="$(arg port)"/>
+    <arg name="timeout" value="$(arg timeout)"/>
+    <arg name="town" value="$(arg town)"/>
+  </include>
+
+  <!-- 2. Spawn Ego Vehicle -->
+  <include file="$(dirname)/spawn_ego_vehicle.launch">
+    <arg name="role_name" value="$(arg role_name)"/>
+    <arg name="objects_definition_file" value="$(arg objects_definition_file)"/>
+    <arg name="spawn_point_ego_vehicle" value="$(arg spawn_point)"/>
+  </include>
+</launch>

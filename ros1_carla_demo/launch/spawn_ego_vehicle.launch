@@ -1,0 +1,13 @@
+<!-- Launch file to spawn an ego vehicle in CARLA -->
+<launch>
+  <arg name="role_name" default="ego_vehicle"/>
+  <arg name="objects_definition_file" default="$(dirname)/../config/ego_vehicle.json"/>
+  <arg name="spawn_point_ego_vehicle" default=""/>
+  <arg name="spawn_sensors_only" default="false"/>
+
+  <node pkg="carla_spawn_objects" type="carla_spawn_objects.py" name="carla_spawn_ego_vehicle" output="screen">
+    <param name="objects_definition_file" value="$(arg objects_definition_file)" />
+    <param name="spawn_point_ego_vehicle" value="$(arg spawn_point_ego_vehicle)" />
+    <param name="spawn_sensors_only" value="$(arg spawn_sensors_only)" />
+  </node>
+</launch>

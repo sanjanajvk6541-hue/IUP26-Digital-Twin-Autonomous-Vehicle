@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "role_name": "ego_vehicle",
+    "timestamp": "2026-11-18T10:47:39Z",
+    "total_maneuvers": 4
+  },
+  "maneuvers": [
+    {
+      "maneuver": "1_FORWARD_ACCELERATION",
+      "command": {
+        "throttle": 0.5,
+        "brake": 0.0,
+        "reverse": false,
+        "hand_brake": false
+      },
+      "duration_sec": 3.0,
+      "start_sim_time": 1901.337,
+      "end_sim_time": 1902.287,
+      "initial_speed_kmh": 0.0,
+      "peak_speed_kmh": 8.06,
+      "final_speed_kmh": 8.06,
+      "speed_gain_kmh": 8.06,
+      "status": "COMPLETED"
+    },
+    {
+      "maneuver": "2_SERVICE_BRAKING",
+      "command": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "reverse": false,
+        "hand_brake": false
+      },
+      "timeout_sec": 6.0,
+      "start_sim_time": 1902.287,
+      "end_sim_time": 1902.737,
+      "initial_speed_kmh": 8.44,
+      "final_speed_kmh": 0.0,
+      "stopping_time_sec": 0.45,
+      "stopping_distance_m": 0.84,
+      "halted": true,
+      "status": "COMPLETED"
+    },
+    {
+      "maneuver": "3_REVERSE_DRIVING",
+      "command": {
+        "throttle": 0.5,
+        "brake": 0.0,
+        "reverse": true,
+        "gear": -1,
+        "hand_brake": false
+      },
+      "duration_sec": 2.5,
+      "start_sim_time": 1903.587,
+      "end_sim_time": 1904.837,
+      "initial_speed_kmh": 0.0,
+      "peak_reverse_speed_kmh": 2.84,
+      "final_speed_kmh": 0.0,
+      "status": "COMPLETED"
+    },
+    {
+      "maneuver": "4_EMERGENCY_STOP",
+      "command": {
+        "throttle": 0.0,
+        "brake": 1.0,
+        "reverse": false,
+        "hand_brake": true
+      },
+      "start_sim_time": 1905.837,
+      "end_sim_time": 1906.187,
+      "initial_speed_kmh": 11.03,
+      "final_speed_kmh": 0.0,
+      "stopping_time_sec": 0.35,
+      "stopping_distance_m": 0.85,
+      "handbrake_engaged": true,
+      "halted": true,
+      "status": "COMPLETED"
+    }
+  ]
+}

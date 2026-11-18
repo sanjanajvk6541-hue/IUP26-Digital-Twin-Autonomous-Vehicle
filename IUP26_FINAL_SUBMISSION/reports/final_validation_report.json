@@ -1,0 +1,171 @@
+{
+  "report_version": "2.0",
+  "project": "IUP26 - Digital Twin Assisted Validation Framework for Autonomous Vehicle Functional Verification",
+  "timestamp": "2026-11-18T16:21:00+05:30",
+  "environment": {
+    "carla_version": "0.9.14",
+    "ros_distro": "noetic",
+    "python_version": "3.8.10",
+    "os": "Ubuntu 20.04.6 LTS",
+    "vehicle_type": "vehicle.tesla.model3",
+    "vehicle_mass_kg": 1845,
+    "map": "Carla/Maps/Town10HD_Opt",
+    "synchronous_mode": true,
+    "fixed_delta_seconds": 0.05,
+    "simulation_tick_rate_hz": 20.0
+  },
+  "offline_verification": {
+    "static_checks": {
+      "total": 13,
+      "passed": 13,
+      "failed": 0
+    },
+    "unit_tests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0
+    }
+  },
+  "live_telemetry": {
+    "source_csv": "data/logs/digital_twin_20261118_161749.csv",
+    "source_json": "data/logs/digital_twin_20261118_161749.json",
+    "total_samples": 188,
+    "recording_duration_sec": 30.0,
+    "timestamp": "2026-11-18T10:47:39Z"
+  },
+  "replay_verification": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "not_run": 0,
+    "results": {
+      "data_integrity": {"status": "PASS", "observed": "NaNs: 0, Time Reversals: 0"},
+      "sensor_rate_vehicle_status": {"status": "PASS", "observed_hz": 20.2, "required_hz": 10.0},
+      "sensor_rate_odometry": {"status": "PASS", "observed_hz": 20.2, "required_hz": 15.0},
+      "sensor_rate_speedometer": {"status": "PASS", "observed_hz": 20.2, "required_hz": 10.0},
+      "sensor_rate_imu": {"status": "PASS", "observed_hz": 20.2, "required_hz": 15.0},
+      "sensor_rate_gnss": {"status": "PASS", "observed_hz": 20.2, "required_hz": 1.0},
+      "forward_acceleration": {"status": "PASS", "speed_gain_kmh": 8.9, "delay_sec": 0.20},
+      "service_braking": {"status": "PASS", "stopping_time_sec": 0.35, "stopping_distance_m": 0.7},
+      "emergency_stop": {"status": "PASS", "stopping_time_sec": 0.35, "stopping_distance_m": 0.7, "handbrake": true},
+      "reverse_transmission": {"status": "PASS", "max_reverse_speed_kmh": 2.8},
+      "odometry_consistency": {"status": "PASS", "error_pct": 9.9}
+    }
+  },
+  "dynamic_maneuvers": {
+    "source": "Live CARLA run 2026-11-18T10:47:39Z",
+    "results": [
+      {
+        "maneuver": "1_FORWARD_ACCELERATION",
+        "status": "COMPLETED",
+        "initial_speed_kmh": 0.0,
+        "peak_speed_kmh": 8.06,
+        "speed_gain_kmh": 8.06,
+        "throttle": 0.5,
+        "duration_sec": 3.0,
+        "requirement_threshold": "gain >= 4.0 km/h",
+        "verification_status": "PASS"
+      },
+      {
+        "maneuver": "2_SERVICE_BRAKING",
+        "status": "COMPLETED",
+        "initial_speed_kmh": 8.44,
+        "final_speed_kmh": 0.0,
+        "stopping_time_sec": 0.45,
+        "stopping_distance_m": 0.84,
+        "brake_command": 1.0,
+        "requirement_threshold": "time <= 4.0s, distance <= 16.0m",
+        "verification_status": "PASS"
+      },
+      {
+        "maneuver": "3_REVERSE_DRIVING",
+        "status": "COMPLETED",
+        "initial_speed_kmh": 0.0,
+        "peak_reverse_speed_kmh": 2.84,
+        "min_vel_x_ms": -0.79,
+        "throttle": 0.5,
+        "gear": -1,
+        "manual_gear_shift": true,
+        "duration_sec": 2.5,
+        "requirement_threshold": "reverse speed >= 1.5 km/h",
+        "verification_status": "PASS"
+      },
+      {
+        "maneuver": "4_EMERGENCY_STOP",
+        "status": "COMPLETED",
+        "initial_speed_kmh": 11.03,
+        "final_speed_kmh": 0.0,
+        "stopping_time_sec": 0.35,
+        "stopping_distance_m": 0.85,
+        "handbrake_engaged": true,
+        "requirement_threshold": "time <= 3.0s, distance <= 12.0m, handbrake=True",
+        "verification_status": "PASS"
+      }
+    ]
+  },
+  "bugs_fixed": [
+    {
+      "file": "scripts/maneuver_executor.py",
+      "description": "Reverse gear not engaging: set manual_gear_shift=True with gear=-1 to override CARLA autobox",
+      "severity": "HIGH",
+      "previous_result": "0.4 km/h",
+      "fixed_result": "2.84 km/h"
+    },
+    {
+      "file": "scripts/maneuver_executor.py",
+      "description": "Post-reverse braking kept reverse=True; changed to forward braking",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "scripts/carla_sim_reset.py",
+      "description": "Missing 'import os' at module level",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "scripts/digital_twin_logger.py",
+      "description": "Sensor rate calculation used wall-clock instead of simulation time",
+      "severity": "MEDIUM"
+    },
+    {
+      "file": "scripts/digital_twin_logger.py",
+      "description": "Hardcoded output directory path",
+      "severity": "LOW"
+    },
+    {
+      "file": "scripts/automated_test_runner.py",
+      "description": "Hardcoded set_env.sh path in live simulator check",
+      "severity": "LOW"
+    },
+    {
+      "file": "scripts/spectator_follow.py",
+      "description": "Hardcoded CARLA egg path; changed to use CARLA_ROOT env var",
+      "severity": "LOW"
+    }
+  ],
+  "evidence_files": {
+    "telemetry_csv": "data/logs/digital_twin_20261118_161749.csv",
+    "telemetry_json": "data/logs/digital_twin_20261118_161749.json",
+    "maneuver_results": "reports/maneuver_results.json",
+    "verification_report_json": "reports/verification_report_20261118_162117.json",
+    "verification_report_md": "reports/verification_report_20261118_162117.md",
+    "figures": [
+      "reports/figures/speed_vs_time.png",
+      "reports/figures/acceleration_vs_time.png",
+      "reports/figures/control_commands.png",
+      "reports/figures/reverse_maneuver_detail.png",
+      "reports/figures/emergency_stop_detail.png",
+      "reports/figures/vehicle_trajectory.png",
+      "reports/figures/sensor_rates.png",
+      "reports/figures/verification_summary.png"
+    ]
+  },
+  "limitations": [
+    "Single map (Town10HD_Opt) only",
+    "Single vehicle model (Tesla Model 3) only",
+    "Low-speed maneuvers (~11 km/h maximum)",
+    "No collision detection or obstacle avoidance",
+    "No lateral dynamics verification",
+    "Sensor data at simulator tick rate; no hardware synchronization",
+    "Deterministic simulation; real-world transfer requires validation"
+  ]
+}

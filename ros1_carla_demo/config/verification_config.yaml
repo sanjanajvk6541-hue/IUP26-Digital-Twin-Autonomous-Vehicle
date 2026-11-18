@@ -1,0 +1,87 @@
+# ==============================================================================
+# Digital Twin Functional Verification Configuration
+# Project: Digital Twin Assisted Validation Framework for Autonomous Vehicles
+# Target: CARLA 0.9.14 + ROS 1 Noetic Simulation
+# ==============================================================================
+
+vehicle:
+  role_name: "ego_vehicle"
+  expected_type: "vehicle.tesla.model3"
+
+sensor_health:
+  topics:
+    vehicle_status:
+      topic: "/carla/ego_vehicle/vehicle_status"
+      msg_type: "CarlaEgoVehicleStatus"
+      min_frequency_hz: 10.0
+      expected_frequency_hz: 20.0
+    odometry:
+      topic: "/carla/ego_vehicle/odometry"
+      msg_type: "Odometry"
+      min_frequency_hz: 15.0
+      expected_frequency_hz: 20.0
+    speedometer:
+      topic: "/carla/ego_vehicle/speedometer"
+      msg_type: "Float32"
+      min_frequency_hz: 10.0
+      expected_frequency_hz: 20.0
+    imu:
+      topic: "/carla/ego_vehicle/imu"
+      msg_type: "Imu"
+      min_frequency_hz: 15.0
+      expected_frequency_hz: 20.0
+    gnss:
+      topic: "/carla/ego_vehicle/gnss"
+      msg_type: "NavSatFix"
+      min_frequency_hz: 1.0
+      expected_frequency_hz: 2.0
+  integrity:
+    max_consecutive_dropped_frames: 5
+    allow_nan: false
+    allow_inf: false
+
+functional_requirements:
+  REQ_ACC_01:
+    id: "REQ_ACC_01"
+    name: "Forward Throttle Acceleration Response"
+    description: "Vehicle accelerates forward upon receiving positive throttle command"
+    category: "VEHICLE_DYNAMICS"
+    min_speed_increase_kmh: 4.0
+    max_response_delay_sec: 0.6
+    evaluation_window_sec: 4.0
+
+  REQ_BRK_01:
+    id: "REQ_BRK_01"
+    name: "Service Braking Deceleration & Stop"
+    description: "Vehicle decelerates to a complete stop when service brake is applied from motion"
+    category: "SAFETY_CRITICAL"
+    initial_speed_min_kmh: 8.0
+    max_stopping_time_sec: 4.0
+    max_stopping_distance_m: 16.0
+    final_speed_max_kmh: 0.5
+
+  REQ_ESTOP_01:
+    id: "REQ_ESTOP_01"
+    name: "Emergency Stop Arrest & Handbrake Lock"
+    description: "Vehicle rapidly halts under emergency braking and engages parking handbrake"
+    category: "SAFETY_CRITICAL"
+    initial_speed_min_kmh: 8.0
+    max_stopping_time_sec: 3.0
+    max_stopping_distance_m: 12.0
+    final_speed_max_kmh: 0.2
+    require_handbrake: true
+
+  REQ_REV_01:
+    id: "REQ_REV_01"
+    name: "Reverse Transmission Response"
+    description: "Vehicle moves backward with negative longitudinal velocity in reverse gear"
+    category: "VEHICLE_DYNAMICS"
+    min_reverse_speed_kmh: 1.5
+    expected_gear_mode: "REV"
+
+  REQ_ODO_01:
+    id: "REQ_ODO_01"
+    name: "Odometry Kinematic Consistency"
+    description: "Integrated longitudinal velocity matches displacement within tolerance"
+    category: "INTEGRITY"
+    max_relative_error_pct: 20.0

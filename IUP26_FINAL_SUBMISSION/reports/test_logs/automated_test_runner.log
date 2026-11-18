@@ -1,0 +1,74 @@
+=== AUTOMATED TEST RUNNER (ALL PHASES + REPLAY AUDIT) ===
+
+===========================================================================
+ [PHASE 1] Static Verification & Configuration Checks
+===========================================================================
+  [PASS] Syntax Compilation: automated_test_runner.py : Exit Code 0
+  [PASS] Syntax Compilation: build_presentation.py : Exit Code 0
+  [PASS] Syntax Compilation: carla_sim_reset.py   : Exit Code 0
+  [PASS] Syntax Compilation: digital_twin_logger.py : Exit Code 0
+  [PASS] Syntax Compilation: functional_verifier.py : Exit Code 0
+  [PASS] Syntax Compilation: generate_figures.py  : Exit Code 0
+  [PASS] Syntax Compilation: keyboard_teleop.py   : Exit Code 0
+  [PASS] Syntax Compilation: maneuver_executor.py : Exit Code 0
+  [PASS] Syntax Compilation: maneuver_executor_backup.py : Exit Code 0
+  [PASS] Syntax Compilation: spectator_follow.py  : Exit Code 0
+  [PASS] Syntax Compilation: vehicle_control_publisher.py : Exit Code 0
+  [PASS] Ego Vehicle JSON Config Schema           : 3 actors defined, vehicle present: True
+  [PASS] Launch XML Validation: carla_bridge.launch : XML Well-Formed
+  [PASS] Launch XML Validation: carla_demo.launch : XML Well-Formed
+  [PASS] Launch XML Validation: spawn_ego_vehicle.launch : XML Well-Formed
+
+===========================================================================
+ [PHASE 2] Unit Test Suite (Offline Verification Algorithms)
+===========================================================================
+  [PASS] Verifier & Logger Unit Test Suite        : All assertions PASSED
+
+===========================================================================
+ [PHASE 3] Telemetry Replay Verification (digital_twin_20261118_161749.json)
+===========================================================================
+  [PASS   ] Data Integrity & Monotonicity            : NaNs: 0, Time Reversals: 0
+  [PASS   ] Sensor Rate: vehicle_status              : 20.2 Hz
+  [PASS   ] Sensor Rate: odometry                    : 20.2 Hz
+  [PASS   ] Sensor Rate: speedometer                 : 20.2 Hz
+  [PASS   ] Sensor Rate: imu                         : 20.2 Hz
+  [PASS   ] Sensor Rate: gnss                        : 20.2 Hz
+  [PASS   ] Forward Throttle Acceleration Response   : Gain: 8.9 km/h, Delay: 0.20 s
+  [PASS   ] Service Braking Deceleration & Stop      : Time: 0.35 s, Dist: 0.7 m
+  [PASS   ] Emergency Stop Arrest & Handbrake Lock   : Stop: 0.35 s, Dist: 0.7 m, Handbrake: True
+  [PASS   ] Reverse Transmission Response            : Max Reverse: 2.8 km/h
+  [PASS   ] Odometry Kinematic Consistency           : Error: 9.9% (Disp: 3.5 m, Int: 3.9 m)
+
+===========================================================================
+ [PHASE 4] Live Simulation Dynamic Verification
+===========================================================================
+  [+] CARLA ROS Bridge is ONLINE! Collecting dynamic telemetry...
+  [*] Recording 5.0 seconds of live vehicle telemetry...
+  [+] Digital Twin log saved:
+      CSV : /home/slam/Downloads/IUP26_SV/ros1_carla_demo/data/logs/digital_twin_20261118_163020.csv (32 rows)
+      JSON: /home/slam/Downloads/IUP26_SV/ros1_carla_demo/data/logs/digital_twin_20261118_163020.json
+  [PASS   ] Data Integrity & Monotonicity            : NaNs: 0, Time Reversals: 0
+  [PASS   ] Sensor Rate: vehicle_status              : 20.6 Hz
+  [PASS   ] Sensor Rate: odometry                    : 20.6 Hz
+  [PASS   ] Sensor Rate: speedometer                 : 20.6 Hz
+  [PASS   ] Sensor Rate: imu                         : 20.6 Hz
+  [PASS   ] Sensor Rate: gnss                        : 20.6 Hz
+  [NOT_RUN] Forward Throttle Acceleration Response   : No throttle command
+  [NOT_RUN] Service Braking Deceleration & Stop      : No braking from speed
+  [NOT_RUN] Emergency Stop Arrest & Handbrake Lock   : No emergency stop cmd
+  [NOT_RUN] Reverse Transmission Response            : No reverse throttle
+  [PASS   ] Odometry Kinematic Consistency           : Stationary (0.0 m)
+
+===========================================================================
+ [SUMMARY] Verification Execution Summary
+===========================================================================
+  TOTAL CHECKS : 38
+  PASSED       : 34
+  FAILED       : 0
+  NOT RUN      : 4
+
+  Reports Generated:
+    JSON : /home/slam/Downloads/IUP26_SV/ros1_carla_demo/reports/verification_report_20261118_163020.json
+    MD   : /home/slam/Downloads/IUP26_SV/ros1_carla_demo/reports/verification_report_20261118_163020.md
+===========================================================================
+
